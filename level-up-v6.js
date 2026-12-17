@@ -4,7 +4,7 @@
 const C='level-up-v6-config',S='level-up-v6-session',M='level-up-v6-meta';
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}};
 const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),el=id=>document.getElementById(id);
-let cfg=read(C,{}),sess=read(S,null),meta=read(M,{}),status='Cloud nog niet ingesteld.',busy=false,timer,refresh,pending;
+let cfg={...{"url":"https://xosyjqeyimueovudfdwj.supabase.co","key":"sb_publishable_X5tF68gXZoVe3LEc3NiStw_cvyKBIIC","auto":false},...read(C,{})},sess=read(S,null),meta=read(M,{}),status='Cloud nog niet ingesteld.',busy=false,timer,refresh,pending;
 function say(t){status=t;if(el('lu6status'))el('lu6status').textContent=t}
 function fail(e){say('Niet gelukt: '+String(e.message||e).slice(0,200))}
 function publicKey(k){if(/^sb_publishable_[a-zA-Z0-9_-]+$/.test(k))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch{return false}}
