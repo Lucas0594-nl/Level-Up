@@ -167,4 +167,4 @@ function housing(){let p=state.personal||{};let income=number(p.salary)+number(p
 function journal(){return head('Career Journal','Leg feedback, successen en leerpunten vast.')+section('Logboek','journal')+itemList(sorted(state.journal),'journal',x=>`<small>${fmt(x.date)} · ${esc(x.kind)}</small>${sub(x.notes)}`)+`<button class="ghost" onclick="go('career')">Carrièredoelen</button>`}
 
 render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script><script src="./level-up-v6.js"></script></body></html>
+</script><script src="./level-up-v6.js?v=6.2"></script></body></html>
